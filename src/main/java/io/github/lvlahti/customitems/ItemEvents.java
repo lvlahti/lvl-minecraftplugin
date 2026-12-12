@@ -21,7 +21,7 @@ final class ItemEvents implements Listener {
     private record Shot(UUID player, String id, JsonObject spec, long time) {}
     ItemEvents(CustomItems plugin) { this.plugin=plugin; }
 
-    private boolean allowed(Player p,JsonObject spec) {
+    boolean allowed(Player p,JsonObject spec) {
         if (spec==null) return true;
         if (Lifetime.remaining(spec,System.currentTimeMillis())<=0) return false;
         if (spec.has("owner") && !text(spec,"owner").equals(p.getUniqueId().toString())) return false;
@@ -119,6 +119,7 @@ final class ItemEvents implements Listener {
         String value=text(rule,"value");
         String action=text(rule,"action");
         switch (action) {
+            case "command" -> { return plugin.commands.execute(p,rule); }
             case "effect" -> target.addPotionEffect(CustomItems.effect(rule));
             case "heal" -> target.setHealth(target.getMaxHealth());
             case "particle" -> target.getWorld().spawnParticle(Particle.valueOf(value.toUpperCase(Locale.ROOT)),target.getLocation(),12,.4,.6,.4);

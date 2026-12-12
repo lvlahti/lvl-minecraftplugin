@@ -25,6 +25,10 @@ public final class CustomItems extends JavaPlugin {
     private Mac mac;
     private final Map<String,JsonObject> cache = new LinkedHashMap<>(128,.75f,true);
 
+    ItemCommands commands;
+    private CrossEnchants cross;
+    @Override public void onDisable() { if (cross!=null) cross.clear(); }
+
     @Override public void onEnable() {
         try {
             var file = getDataFolder().toPath().resolve("items.key");
@@ -39,7 +43,12 @@ public final class CustomItems extends JavaPlugin {
         } catch (IOException | GeneralSecurityException e) {
             throw new IllegalStateException("Cannot open the item signing key", e);
         }
+        saveDefaultConfig();
+        commands=new ItemCommands(this);
         var events = new ItemEvents(this);
+        cross=new CrossEnchants(this,events);
+        getServer().getPluginManager().registerEvents(cross,this);
+        getServer().getScheduler().runTaskTimer(this,cross::tick,5,5);
         getServer().getPluginManager().registerEvents(events,this);
         getServer().getScheduler().runTaskTimer(this,events::tick,20,20);
     }
@@ -137,6 +146,10 @@ public final class CustomItems extends JavaPlugin {
         for (var r : rows(spec,"rules")) {
             var row=r.getAsJsonObject();
             if (text(row,"action").equals("effect")) effect(row);
+            if (text(row,"action").equals("command")) {
+                if (!text(row,"target").equals("self")) throw new IllegalArgumentException("Command sender");
+                commands.validate(row);
+            }
             if (text(row,"trigger").equals("consume") && !item.hasData(io.papermc.paper.datacomponent.DataComponentTypes.CONSUMABLE))
                 item.setData(io.papermc.paper.datacomponent.DataComponentTypes.CONSUMABLE,
                         io.papermc.paper.datacomponent.item.Consumable.consumable().consumeSeconds(1.6f).build());
@@ -218,7 +231,7 @@ public final class CustomItems extends JavaPlugin {
         var ench=new JsonObject();
         item.getEnchantments().forEach((e,v)->ench.addProperty(e.getKey().toString(),v));
         spec.add("enchants",ench);
-        spec.addProperty("unsafe",true);
+        if (stored==null) spec.addProperty("unsafe",false);
         return spec.toString();
     }
 
