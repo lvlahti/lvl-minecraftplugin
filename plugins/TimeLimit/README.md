@@ -119,7 +119,7 @@ With JDK 25 and Maven 3.9 installed, run the following in the repository root.
 mvn clean verify
 ```
 
-The installable plugin is `target/lvl-timelimit-1.4.0.jar`. SQLite is supplied by the server. The test suite covers accounting, schedule boundaries, customizable messages, migration and persistence using a temporary SQLite database.
+The installable plugin is `target/lvl-timelimit-1.4.1.jar`. SQLite is supplied by the server. The test suite covers accounting, schedule boundaries, customizable messages, migration and persistence using a temporary SQLite database.
 
 ## License
 
