@@ -1,0 +1,95 @@
+name: Publish plugin collection
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-plugin-collection
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Build and test
+        run: mvn -B clean verify
+      - name: Package and verify metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cp plugins/TimeLimit/target/lvl-timelimit-1.4.1.jar dist/
+          cp plugins/PlayerStatus/target/lvl_PlayerStatus.jar dist/
+          cp plugins/CustomItems/target/lvl_CustomItems.jar dist/
+          python3 - <<'PY'
+          import json, zipfile
+          from pathlib import Path
+          versions = [
+              ('lvl-timelimit-1.4.1.jar', '1.4.1', 'stable'),
+              ('lvl_PlayerStatus.jar', '0.1.0-finder.4', 'preview'),
+              ('lvl_CustomItems.jar', '0.2.0', 'stable'),
+          ]
+          plugins = []
+          for filename, version, status in versions:
+              with zipfile.ZipFile(Path('dist') / filename) as jar:
+                  assert jar.testzip() is None
+                  meta = jar.read('plugin.yml').decode()
+                  fields = dict(line.split(':', 1) for line in meta.splitlines()
+                                if line and not line[0].isspace() and ':' in line)
+                  assert fields['version'].strip().strip("'\"") == version
+                  assert fields['api-version'].strip().strip("'\"") == '26.3'
+                  plugins.append(dict(name=fields['name'].strip().strip("'\""),
+                                      file=filename, version=version, status=status))
+          Path('dist/compatibility.json').write_text(json.dumps(dict(bundle='1.0.0',
+              minecraft='26.3', java=25, platforms=['Paper', 'Purpur'],
+              plugins=plugins), indent=2) + '\n')
+          PY
+          cd dist
+          sha256sum *.jar compatibility.json > SHA256SUMS.txt
+          zip -q lvl-MinecraftPlugins-All.zip *.jar compatibility.json SHA256SUMS.txt
+          sha256sum lvl-MinecraftPlugins-All.zip > BUNDLE-SHA256.txt
+          sha256sum -c SHA256SUMS.txt
+          sha256sum -c BUNDLE-SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-plugin-collection
+          path: dist/
+          if-no-files-found: error
+      - name: Publish independent releases and collection
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/playerstatus dist/customitems
+          (cd dist && sha256sum lvl_PlayerStatus.jar > playerstatus/SHA256SUMS.txt)
+          (cd dist && sha256sum lvl_CustomItems.jar > customitems/SHA256SUMS.txt)
+          publish() {
+            local tag="$1"
+            shift
+            if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              echo "Release $tag already exists; refusing to overwrite published artifacts."
+              return 1
+            fi
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" "$@"
+          }
+          publish playerstatus-v0.1.0-finder.4 dist/lvl_PlayerStatus.jar dist/playerstatus/SHA256SUMS.txt \
+            --title 'PlayerStatus 0.1.0-finder.4' --prerelease --latest=false \
+            --notes 'Imported preview; built and tested with Java 25. Targets Paper/Purpur 26.3. Keep the existing plugin data directory and SQLite database. Live server compatibility requires testing.'
+          publish customitems-v0.2.0 dist/lvl_CustomItems.jar dist/customitems/SHA256SUMS.txt \
+            --title 'CustomItems 0.2.0' --latest=false \
+            --notes 'Imported stable source; built and tested with Java 25. Targets Paper/Purpur 26.3. Keep items.key private and preserve plugin data. See the module README for Finder integration.'
+          publish bundle-v1.0.0 dist/lvl-timelimit-1.4.1.jar dist/lvl_PlayerStatus.jar dist/lvl_CustomItems.jar dist/lvl-MinecraftPlugins-All.zip dist/SHA256SUMS.txt dist/BUNDLE-SHA256.txt dist/compatibility.json \
+            --title 'lvl Minecraft Plugins — Collection 1.0.0' --prerelease --latest=false \
+            --notes 'TimeLimit 1.4.1 (stable), PlayerStatus 0.1.0-finder.4 (preview), CustomItems 0.2.0 (stable). Independent JARs and one ZIP. All three built and tested with Java 25. Targets Paper/Purpur 26.3; 26.4 compatibility is not verified. The collection is a prerelease because it includes PlayerStatus preview.'
