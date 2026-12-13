@@ -1,0 +1,8 @@
+# Exact item commands available when "Require player permission" is OFF.
+# Each entry maps one fixed input to one registered plugin command and its
+# specific permission. No wildcard, console, placeholders or operator grants.
+# Add entries here and restart. Include all arguments in both lines.
+command-grants:
+  - input: fireball
+    command: essentials:fireball
+    permission: essentials.fireball

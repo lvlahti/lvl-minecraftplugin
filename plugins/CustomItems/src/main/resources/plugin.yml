@@ -1,0 +1,10 @@
+name: lvl_CustomItems
+main: io.github.lvlahti.customitems.CustomItems
+api-version: '26.3'
+version: '${project.version}'
+softdepend: [Essentials, LuckPerms]
+description: Item Studio metadata and custom item events for Minecraft Server Finder
+permissions:
+  lvlcustomitems.world:
+    description: Use Item Studio time and weather abilities
+    default: op
