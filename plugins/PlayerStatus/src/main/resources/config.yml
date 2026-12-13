@@ -1,0 +1,16 @@
+# UTC daily buckets, per-server SQLite database.
+server-id: local
+flush-seconds: 10
+sample-seconds: 5
+afk-seconds: 120
+pvp-repeat-seconds: 300
+survival-only: true
+disabled-metrics: []
+# Example: [blockbreak, blockplace]
+
+# Location history is separate from lifetime counters; only operators may read in-game.
+audit:
+  enabled: true
+  # Starting policy for a new database. Saved Operator Panel settings take precedence.
+  retention-days: 30
+  cleanup-interval-days: 1
