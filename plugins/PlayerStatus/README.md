@@ -4,7 +4,7 @@ Initial development version for Paper/Purpur 26.3, Java 25. Maven target uses th
 
 ## Build / install
 
-Run `mvn clean verify` with JDK 25, or download the JAR from the successful GitHub Actions Build PlayerStatus artifact. Copy `target/lvl_PlayerStatus.jar` to plugins/ and restart. SQLite is bundled; no database server needed. Data lives in plugins/lvl_PlayerStatus/stats.db. Keep the WAL/SHM files with the database or use SQLite's online backup API; stop the server before copying the DB alone.
+Run `mvn clean verify` with JDK 25, or download the [preview JAR](https://github.com/lvlahti/lvl_timelimit/releases/download/playerstatus-v0.1.0-finder.4/lvl_PlayerStatus.jar) from the collection release. Copy `target/lvl_PlayerStatus.jar` to plugins/ and restart. SQLite is bundled; no database server needed. Data lives in plugins/lvl_PlayerStatus/stats.db. Keep the WAL/SHM files with the database or use SQLite's online backup API; stop the server before copying the DB alone.
 
 ## Commands
 
