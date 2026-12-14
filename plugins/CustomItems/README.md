@@ -1,6 +1,6 @@
 # lvl_CustomItems
 
-[Download the latest stable JAR](https://github.com/lvlahti/lvl_timelimit/releases/download/customitems-v0.2.0/lvl_CustomItems.jar)
+[Download the latest stable JAR](https://github.com/lvlahti/lvl-minecraftplugin/releases/download/bundle-v1.0.0/lvl_CustomItems.jar)
 
 Install on Paper or Purpur 26.3 with Java 25. Stop the server, place one copy of lvl_CustomItems.jar in plugins/ alongside Minecraft Finder Bridge 1.20.0, then start the server. Use Minecraft Theme 1.26.1 Preview 20 to open Players > Give Item. Back up plugins/lvl_CustomItems/items.key privately along with your world. Existing signed items depend on that key.
 

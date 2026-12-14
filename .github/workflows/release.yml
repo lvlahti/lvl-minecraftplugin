@@ -1,11 +1,11 @@
-name: Publish plugin collection
+name: Build plugin collection
 on:
   push:
     branches: [main]
     paths: [.github/workflows/release.yml]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: publish-plugin-collection
   cancel-in-progress: false
@@ -66,30 +66,3 @@ jobs:
           name: verified-plugin-collection
           path: dist/
           if-no-files-found: error
-      - name: Publish independent releases and collection
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p dist/playerstatus dist/customitems
-          (cd dist && sha256sum lvl_PlayerStatus.jar > playerstatus/SHA256SUMS.txt)
-          (cd dist && sha256sum lvl_CustomItems.jar > customitems/SHA256SUMS.txt)
-          publish() {
-            local tag="$1"
-            shift
-            if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-              echo "Release $tag already exists; refusing to overwrite published artifacts."
-              return 1
-            fi
-            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" "$@"
-          }
-          publish playerstatus-v0.1.0-finder.4 dist/lvl_PlayerStatus.jar dist/playerstatus/SHA256SUMS.txt \
-            --title 'PlayerStatus 0.1.0-finder.4' --prerelease --latest=false \
-            --notes 'Imported preview; built and tested with Java 25. Targets Paper/Purpur 26.3. Keep the existing plugin data directory and SQLite database. Live server compatibility requires testing.'
-          publish customitems-v0.2.0 dist/lvl_CustomItems.jar dist/customitems/SHA256SUMS.txt \
-            --title 'CustomItems 0.2.0' --latest=false \
-            --notes 'Imported stable source; built and tested with Java 25. Targets Paper/Purpur 26.3. Keep items.key private and preserve plugin data. See the module README for Finder integration.'
-          publish bundle-v1.0.0 dist/lvl-timelimit-1.4.1.jar dist/lvl_PlayerStatus.jar dist/lvl_CustomItems.jar dist/lvl-MinecraftPlugins-All.zip dist/SHA256SUMS.txt dist/BUNDLE-SHA256.txt dist/compatibility.json \
-            --title 'lvl Minecraft Plugins — Collection 1.0.0' --prerelease --latest=false \
-            --notes 'TimeLimit 1.4.1 (stable), PlayerStatus 0.1.0-finder.4 (preview), CustomItems 0.2.0 (stable). Independent JARs and one ZIP. All three built and tested with Java 25. Targets Paper/Purpur 26.3; 26.4 compatibility is not verified. The collection is a prerelease because it includes PlayerStatus preview.'
