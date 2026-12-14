@@ -1,8 +1,16 @@
 # lvl_CustomItems
 
-[Download the latest stable JAR](https://github.com/lvlahti/lvl-minecraftplugin/releases/download/bundle-v1.0.0/lvl_CustomItems.jar)
+[Download the latest stable JAR](https://github.com/lvlahti/lvl-minecraftplugin/releases/download/customitems-v0.2.0/lvl_CustomItems.jar)
 
 Install on Paper or Purpur 26.3 with Java 25. Stop the server, place one copy of lvl_CustomItems.jar in plugins/ alongside Minecraft Finder Bridge 1.20.0, then start the server. Use Minecraft Theme 1.26.1 Preview 20 to open Players > Give Item. Back up plugins/lvl_CustomItems/items.key privately along with your world. Existing signed items depend on that key.
+
+## Commands and permissions
+
+CustomItems registers no standalone slash commands. Operators create and issue items in Finder under **Players → Give Item → Item Studio**. The commands entered in **Run Command** belong to Minecraft or other installed plugins.
+
+| Permission | Default | Purpose |
+| --- | --- | --- |
+| `lvlcustomitems.world` | OP | Use item abilities that change world time or weather |
 
 ## Item Studio 0.2.0
 
@@ -24,6 +32,6 @@ command-grants:
 
 The grant applies only during synchronous execution of that exact command, including arguments. No wildcard or console execution. Existing protection plugins, explicit permission denials and command cooldowns can still block execution. Keep the signing key private.
 
-## Release policy
+## Build
 
-For every plugin update, bump the version in pom.xml, run Maven package with tests on Java 25 and verify plugin.yml in the JAR. Publish the matching customitems-vX.Y.Z tag and lvl_CustomItems.jar as a regular release in this collection (not the repository-wide Latest), with SHA-256 and compatibility notes. Verify the public download. Use a prerelease only when explicitly requested. Keep the JAR out of the Finder bundle.
+Run `mvn -B clean verify` from this directory with JDK 25. The plugin JAR is `target/lvl_CustomItems.jar`. [MIT license](LICENSE).

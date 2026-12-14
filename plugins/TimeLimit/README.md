@@ -2,6 +2,8 @@
 
 A Minecraft Java server plugin for Paper and Purpur 26.3. Give players a playtime balance, set weekly opening hours, and customize player and command messages. Requires Java 25.
 
+[دانلود نسخهٔ پایدار 1.4.1](https://github.com/lvlahti/lvl-minecraftplugin/releases/download/v1.4.1/lvl-timelimit-1.4.1.jar)
+
 ## نصب یا ارتقا
 
 1. سرور را متوقف کنید. در صورت ارتقا یک کپی از پوشهٔ `plugins/lvl-timelimit/` بگیرید.
@@ -52,7 +54,7 @@ refill:
 | `/timelimit unlimited all` / `/timelimit limited all` | روشن یا خاموش کردن حالت نامحدود همگانی |
 | `/timelimit reload` | اعمال تنظیمات و متن‌های ویرایش‌شده |
 | `/timelimit help` | راهنمای دستورها |
-| `/timelimit check-update` | بررسی نسخهٔ جدید در GitHub |
+| `/timelimit check-update` یا `/timelimit update` | بررسی نسخهٔ جدید در GitHub |
 
 پلاگین هنگام روشن شدن سرور هم نسخهٔ جدید را بررسی می‌کند و نتیجه را در کنسول می‌نویسد. برای خاموش کردن بررسی هنگام راه‌اندازی، در `config.yml` مقدار `check-updates: false` را بگذارید. نصب نسخهٔ جدید دستی است.
 
@@ -119,7 +121,7 @@ With JDK 25 and Maven 3.9 installed, run the following in the repository root.
 mvn clean verify
 ```
 
-The installable plugin is `target/lvl-timelimit-1.4.1.jar`. SQLite is supplied by the server. The test suite covers accounting, schedule boundaries, customizable messages, migration and persistence using a temporary SQLite database.
+The installable plugin is `plugins/TimeLimit/target/lvl-timelimit-1.4.1.jar`. SQLite is supplied by the server. The test suite covers accounting, schedule boundaries, customizable messages, migration and persistence using a temporary SQLite database.
 
 ## License
 
