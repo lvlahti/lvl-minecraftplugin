@@ -57,7 +57,7 @@ public final class LvlTimelimit extends JavaPlugin implements Listener {
             throw new IllegalStateException("Cannot read packaged messages.yml", e);
         }
         saveDefaultConfig();
-        updates = new UpdateCheck(this, "lvlahti/lvl_timelimit", "", (key, detail) ->
+        updates = new UpdateCheck(this, "lvlahti/lvl-minecraftplugin", "", (key, detail) ->
                 (settings == null ? fallback : settings.messages()).text("update-" + key, "detail", detail));
         for (String name : List.of("schedule.yml", "messages.yml")) {
             if (!new File(getDataFolder(), name).exists()) saveResource(name, false);

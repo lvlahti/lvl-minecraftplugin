@@ -4,11 +4,11 @@ Three independent plugins for Minecraft Java Edition. Each plugin has its own re
 
 | Plugin | Version | What it does | Download | Documentation |
 | --- | --- | --- | --- | --- |
-| TimeLimit | 1.4.1 | Playtime balances, scheduled refills, opening hours and exemptions | [JAR](https://github.com/lvlahti/lvl-minecraftplugin/releases/download/v1.4.1/lvl-timelimit-1.4.1.jar) | [Commands and configuration](plugins/TimeLimit/README.md) |
+| TimeLimit | 1.4.2 | Playtime balances, scheduled refills, opening hours and exemptions | [JAR](https://github.com/lvlahti/lvl-minecraftplugin/releases/download/v1.4.2/lvl-timelimit-1.4.2.jar) | [Commands and configuration](plugins/TimeLimit/README.md) |
 | PlayerStatus | 0.1.0-finder.4 | Player statistics, history and Finder integration | [JAR](https://github.com/lvlahti/lvl-minecraftplugin/releases/download/playerstatus-v0.1.0-finder.4/lvl_PlayerStatus.jar) | [Commands, metrics and permissions](plugins/PlayerStatus/README.md) |
 | CustomItems | 0.2.0 | Item Studio abilities, custom enchantments and item lifetimes | [JAR](https://github.com/lvlahti/lvl-minecraftplugin/releases/download/customitems-v0.2.0/lvl_CustomItems.jar) | [Item Studio and command abilities](plugins/CustomItems/README.md) |
 
-[Browse the three stable releases](https://github.com/lvlahti/lvl-minecraftplugin/releases). Each includes one JAR and its SHA-256 checksum. The PlayerStatus version string matches the version embedded in its tested JAR.
+[Download all plugins from the latest collection](https://github.com/lvlahti/lvl-minecraftplugin/releases/latest) or [browse the individual releases](https://github.com/lvlahti/lvl-minecraftplugin/releases). Each individual release includes one JAR and its SHA-256 checksum. The PlayerStatus version string matches the version embedded in its tested JAR.
 
 ## Requirements
 

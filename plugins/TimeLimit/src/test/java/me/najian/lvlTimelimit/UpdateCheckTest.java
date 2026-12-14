@@ -12,6 +12,8 @@ class UpdateCheckTest {
                   {"draft":false,"tag_name":"v1.9.0"},
                   {"draft":false,"tag_name":"v1.10.0"},
                   {"draft":true,"tag_name":"v99.0.0"},
+                  {"draft":false,"prerelease":true,"tag_name":"v98.0.0"},
+                  {"draft":false,"prerelease":false,"tag_name":"bundle-v97.0.0"},
                   {"draft":false,"tag_name":"v99.0.0-preview.1"},
                   {"draft":false,"tag_name":"bridge-v99.0.0"}
                 ]

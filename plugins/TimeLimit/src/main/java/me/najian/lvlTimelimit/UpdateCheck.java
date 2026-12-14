@@ -82,7 +82,9 @@ final class UpdateCheck {
         String latest = null;
         for (JsonElement entry : JsonParser.parseString(json).getAsJsonArray()) {
             var release = entry.getAsJsonObject();
-            if (release.get("draft").getAsBoolean()) continue;
+            if (release.get("draft").getAsBoolean() || release.has("prerelease") && release.get("prerelease").getAsBoolean()) {
+                continue;
+            }
             String tag = release.get("tag_name").getAsString();
             if (!tag.startsWith(prefix) || !VERSION.matcher(tag.substring(prefix.length())).matches()) continue;
             if (latest == null || newer(tag.substring(prefix.length()), latest.substring(prefix.length()))) latest = tag;
